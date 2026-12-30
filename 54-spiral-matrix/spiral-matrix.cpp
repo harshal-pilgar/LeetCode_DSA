@@ -1,46 +1,43 @@
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
-
-        int m = matrix.size();
+      int m = matrix.size();
         int n = matrix[0].size();
 
-        int minr = 0, minc = 0;
-        int maxr = m - 1, maxc = n - 1;
+        int minr = 0, maxr = m - 1;
+        int minc = 0, maxc = n - 1;
 
         vector<int> ans;
 
-        while(minr <= maxr && minc <= maxc) {
+        while (minr <= maxr && minc <= maxc) {
 
-            // right
-            for(int j = minc; j <= maxc; j++) {
+            // Left to Right
+            for (int j = minc; j <= maxc; j++) {
                 ans.push_back(matrix[minr][j]);
             }
             minr++;
 
-            if(minr > maxr || minc > maxc) break;
-
-            // down
-            for(int i = minr; i <= maxr; i++) {
+            // Top to Bottom
+            for (int i = minr; i <= maxr; i++) {
                 ans.push_back(matrix[i][maxc]);
             }
             maxc--;
 
-            if(minr > maxr || minc > maxc) break;
-
-            // left
-            for(int j = maxc; j >= minc; j--) {
-                ans.push_back(matrix[maxr][j]);
+            // Right to Left
+            if (minr <= maxr) {
+                for (int j = maxc; j >= minc; j--) {
+                    ans.push_back(matrix[maxr][j]);
+                }
+                maxr--;
             }
-            maxr--;
 
-            if(minr > maxr || minc > maxc) break;
-
-            // up
-            for(int i = maxr; i >= minr; i--) {
-                ans.push_back(matrix[i][minc]);
+            // Bottom to Top
+            if (minc <= maxc) {
+                for (int i = maxr; i >= minr; i--) {
+                    ans.push_back(matrix[i][minc]);
+                }
+                minc++;
             }
-            minc++;
         }
 
         return ans;
